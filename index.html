@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Alerta Choque - Inicio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="encabezado">
+    <h1>🚗 Alerta Choque</h1>
+    <p>Si chocas, nosotros cotizamos tu costo</p>
+  </div>
+
+  <div class="menu">
+    <a class="activo" href="index.html">Inicio</a>
+    <a href="quienes-somos.html">Quiénes Somos</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="autopartes.html">Autopartes</a>
+    <a href="login.html">Login</a>
+  </div>
+
+  <div class="contenido">
+
+    <div class="principal">
+
+      <div class="caja">
+        <h2>Bienvenido a Alerta Choque</h2>
+        <p>
+          Si chocaste tu auto, estás en el lugar correcto. Revisamos el daño y te
+          decimos cuánto cuesta repararlo.
+        </p>
+        <p>
+          Para cotizar necesitas iniciar sesión. El precio por cotización es de <strong>8 USD</strong>.
+        </p>
+        <a class="boton" href="servicios.html#cotizar">Cotizar mi auto</a>
+      </div>
+
+      <div class="caja">
+        <h2>Servicios principales</h2>
+        <p><strong>Cotización de daños:</strong> 8 USD.</p>
+        <p><strong>Reparación de carrocería:</strong> desde $250.</p>
+        <p><strong>Pintura y acabado:</strong> desde $180.</p>
+        <p><a href="servicios.html">Ver todos los servicios</a></p>
+      </div>
+
+      <div class="caja" id="cotizaciones">
+        <h2>Cotizaciones registradas</h2>
+        <p>Aquí se muestran las cotizaciones guardadas:</p>
+
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Modelo del carro</th>
+              <th>Placas</th>
+              <th>Parte a reparar</th>
+              <th>Precio</th>
+            </tr>
+          </thead>
+          <tbody id="listaCotizaciones">
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <aside class="barra-lateral">
+      <div class="caja">
+        <h2>Horario</h2>
+        <p><strong>Lunes a Viernes:</strong><br>7:00 AM - 8:00 PM</p>
+        <p><strong>Sábados y Domingos:</strong><br>8:00 AM - 7:00 PM</p>
+        <p><strong>Teléfono:</strong><br>(000) 000-0000</p>
+      </div>
+
+      <div class="caja">
+        <h2>Dónde nos encontramos</h2>
+        <p><strong>Xaltipa II, Cuautitlán</strong></p>
+        <p>Cuautitlán Centro, Cuautitlán</p>
+        <p>Santa María Guadalupe, Cuautitlán Izcalli</p>
+        <p><em>Solo atendemos en estas zonas por ahora.</em></p>
+      </div>
+
+      <div class="caja">
+        <h2>Promoción del mes</h2>
+        <p>10% de descuento en tu primera cotización. ¡Te esperamos!</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="pie">
+    <p>© 2026 Alerta Choque</p>
+  </div>
+
+  <script>
+    function mostrarCotizaciones() {
+      var tabla = document.getElementById("listaCotizaciones");
+      tabla.innerHTML = "";
+
+      var guardado = localStorage.getItem("alerta_choque_json");
+      if (!guardado) {
+        tabla.innerHTML = "<tr><td colspan='5'>No hay cotizaciones todavía.</td></tr>";
+        return;
+      }
+
+      var datos = JSON.parse(guardado);
+      var cotizaciones = datos.cotizaciones || [];
+
+      if (cotizaciones.length === 0) {
+        tabla.innerHTML = "<tr><td colspan='5'>No hay cotizaciones todavía.</td></tr>";
+        return;
+      }
+
+      for (var i = 0; i < cotizaciones.length; i++) {
+        var c = cotizaciones[i];
+        var fila = "<tr>";
+        fila += "<td>" + c.nombre + "</td>";
+        fila += "<td>" + c.modelo + " (" + c.anio + ")</td>";
+        fila += "<td>" + c.placas + "</td>";
+        fila += "<td>" + c.parte + "</td>";
+        fila += "<td>" + c.precio + "</td>";
+        fila += "</tr>";
+        tabla.innerHTML += fila;
+      }
+    }
+
+    mostrarCotizaciones();
+  </script>
+
+</body>
+</html>
