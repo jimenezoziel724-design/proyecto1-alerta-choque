@@ -39,14 +39,21 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 14px;
 }
 
 .logo {
-  width: 55px;
-  height: 55px;
+  width: 110px;
+  height: auto;
   object-fit: contain;
-  border-radius: 6px;
+  filter: drop-shadow(3px 3px 0px #0a1f3c) drop-shadow(-1px -1px 0px #ffffff);
+  transform: rotate(-3deg);
+}
+
+.encabezado h1 {
+  font-size: 34px;
+  margin: 0;
+  text-shadow: 2px 2px 0px #123a6b;
 }
 
 
