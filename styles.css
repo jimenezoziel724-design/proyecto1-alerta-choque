@@ -35,6 +35,20 @@ a {
   margin: 5px 0 0;
 }
 
+.marca {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
 
 .menu {
   background-color: #123a6b;
