@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Alerta Choque - Autopartes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="encabezado">
+    <h1>🚗 Alerta Choque</h1>
+    <p>Si chocas, nosotros cotizamos tu costo</p>
+  </div>
+
+  <div class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="quienes-somos.html">Quiénes Somos</a>
+    <a href="servicios.html">Servicios</a>
+    <a class="activo" href="autopartes.html">Autopartes</a>
+    <a href="login.html">Login</a>
+  </div>
+
+  <div class="contenido">
+
+    <div class="principal">
+
+      <div class="caja">
+        <h2>Autopartes y refacciones</h2>
+        <p>Consulta las piezas disponibles y pide la que necesitas para tu carro.</p>
+
+        <table class="tabla">
+          <tr>
+            <th>Pieza</th>
+            <th>Precio aproximado</th>
+            <th>Disponible</th>
+          </tr>
+          <tr>
+            <td>Defensa delantera</td>
+            <td>$120 - $220</td>
+            <td>Sí</td>
+          </tr>
+          <tr>
+            <td>Defensa trasera</td>
+            <td>$110 - $200</td>
+            <td>Sí</td>
+          </tr>
+          <tr>
+            <td>Faros delanteros</td>
+            <td>$60 - $140</td>
+            <td>Sí</td>
+          </tr>
+          <tr>
+            <td>Calaveras traseras</td>
+            <td>$50 - $110</td>
+            <td>Sí</td>
+          </tr>
+          <tr>
+            <td>Espejos laterales</td>
+            <td>$40 - $90</td>
+            <td>Sí</td>
+          </tr>
+          <tr>
+            <td>Parabrisas</td>
+            <td>$150 - $300</td>
+            <td>Por pedido</td>
+          </tr>
+          <tr>
+            <td>Molduras y emblemas</td>
+            <td>$20 - $60</td>
+            <td>Sí</td>
+          </tr>
+          <tr>
+            <td>Pintura automotriz</td>
+            <td>$35 por litro</td>
+            <td>Sí</td>
+          </tr>
+        </table>
+
+        <div class="aviso">
+          Los precios cambian según la marca y el modelo del auto.
+        </div>
+      </div>
+
+      <div class="caja">
+        <h2>Solicitar una autoparte</h2>
+        <p>Si necesitas una pieza, regístrala aquí y la apartamos para cotizarla.</p>
+        <p id="mensajeSesion" style="color:#b91c1c; font-weight:bold;"></p>
+
+        <form onsubmit="return guardarSolicitud();">
+
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="campo">
+            <label for="modelo">Modelo del carro</label>
+            <input type="text" id="modelo" placeholder="Ej. Nissan Versa" required>
+          </div>
+
+          <div class="campo">
+            <label for="anio">Año</label>
+            <input type="number" id="anio" placeholder="Ej. 2018" required>
+          </div>
+
+          <div class="campo">
+            <label for="pieza">Autoparte que necesitas</label>
+            <select id="pieza" required>
+              <option value="">-- Selecciona una pieza --</option>
+              <option value="Defensa delantera">Defensa delantera</option>
+              <option value="Defensa trasera">Defensa trasera</option>
+              <option value="Faros delanteros">Faros delanteros</option>
+              <option value="Calaveras traseras">Calaveras traseras</option>
+              <option value="Espejos laterales">Espejos laterales</option>
+              <option value="Parabrisas">Parabrisas</option>
+              <option value="Molduras y emblemas">Molduras y emblemas</option>
+              <option value="Pintura automotriz">Pintura automotriz</option>
+            </select>
+          </div>
+
+          <button class="boton" type="submit">Solicitar pieza</button>
+        </form>
+      </div>
+
+      <div class="caja">
+        <h2>Solicitudes de autopartes</h2>
+        <p>Aquí se muestran las piezas solicitadas:</p>
+
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Modelo</th>
+              <th>Año</th>
+              <th>Pieza solicitada</th>
+            </tr>
+          </thead>
+          <tbody id="listaSolicitudes">
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <aside class="barra-lateral">
+      <div class="caja">
+        <h2>Horario</h2>
+        <p><strong>Lunes a Viernes:</strong><br>7:00 AM - 8:00 PM</p>
+        <p><strong>Sábados y Domingos:</strong><br>8:00 AM - 7:00 PM</p>
+        <p><strong>Teléfono:</strong><br>(000) 000-0000</p>
+      </div>
+
+      <div class="caja">
+        <h2>Dónde nos encontramos</h2>
+        <p><strong>Xaltipa II, Cuautitlán</strong></p>
+        <p>Cuautitlán Centro, Cuautitlán</p>
+        <p>Santa María Guadalupe, Cuautitlán Izcalli</p>
+        <p><em>Solo atendemos en estas zonas por ahora.</em></p>
+      </div>
+
+      <div class="caja">
+        <h2>Promoción del mes</h2>
+        <p>10% de descuento en tu primera cotización. ¡Te esperamos!</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="pie">
+    <p>© 2026 Alerta Choque</p>
+  </div>
+
+  <script>
+    function cargarDatos() {
+      var guardado = localStorage.getItem("alerta_choque_json");
+      if (guardado) {
+        var datos = JSON.parse(guardado);
+        if (!datos.clientes) { datos.clientes = []; }
+        if (!datos.cotizaciones) { datos.cotizaciones = []; }
+        if (!datos.solicitudes) { datos.solicitudes = []; }
+        return datos;
+      }
+      return { clientes: [], cotizaciones: [], solicitudes: [] };
+    }
+
+    function revisarSesion() {
+      var sesion = localStorage.getItem("sesion_usuario");
+      var mensaje = document.getElementById("mensajeSesion");
+      if (!sesion) {
+        mensaje.textContent = "Debes iniciar sesión para solicitar una autoparte.";
+      } else {
+        var usuario = JSON.parse(sesion);
+        mensaje.style.color = "#166534";
+        mensaje.textContent = "Sesión iniciada como: " + usuario.nombre;
+        document.getElementById("nombre").value = usuario.nombre;
+      }
+    }
+
+    function mostrarSolicitudes() {
+      var datos = cargarDatos();
+      var tabla = document.getElementById("listaSolicitudes");
+      tabla.innerHTML = "";
+
+      var lista = datos.solicitudes || [];
+      if (lista.length === 0) {
+        tabla.innerHTML = "<tr><td colspan='4'>No hay solicitudes todavía.</td></tr>";
+        return;
+      }
+
+      for (var i = 0; i < lista.length; i++) {
+        var s = lista[i];
+        var fila = "<tr>";
+        fila += "<td>" + s.nombre + "</td>";
+        fila += "<td>" + s.modelo + "</td>";
+        fila += "<td>" + s.anio + "</td>";
+        fila += "<td>" + s.pieza + "</td>";
+        fila += "</tr>";
+        tabla.innerHTML += fila;
+      }
+    }
+
+    function guardarSolicitud() {
+      var sesion = localStorage.getItem("sesion_usuario");
+      if (!sesion) {
+        alert("No puedes solicitar una pieza si no estás registrado. Inicia sesión o crea una cuenta.");
+        window.location.href = "login.html";
+        return false;
+      }
+
+      var datos = cargarDatos();
+      if (!datos.solicitudes) { datos.solicitudes = []; }
+
+      var nueva = {
+        id_solicitud: datos.solicitudes.length + 1,
+        nombre: document.getElementById("nombre").value,
+        modelo: document.getElementById("modelo").value,
+        anio: document.getElementById("anio").value,
+        pieza: document.getElementById("pieza").value
+      };
+
+      datos.solicitudes.push(nueva);
+      localStorage.setItem("alerta_choque_json", JSON.stringify(datos));
+
+      mostrarSolicitudes();
+      alert("Solicitud guardada. Te contactaremos para confirmar la pieza.");
+      document.getElementById("modelo").value = "";
+      document.getElementById("anio").value = "";
+      document.getElementById("pieza").value = "";
+      return false;
+    }
+
+    revisarSesion();
+    mostrarSolicitudes();
+  </script>
+
+</body>
+</html>
