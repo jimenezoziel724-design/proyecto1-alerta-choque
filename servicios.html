@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Alerta Choque - Servicios</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="encabezado">
+    <h1>🚗 Alerta Choque</h1>
+    <p>Si chocas, nosotros cotizamos tu costo</p>
+  </div>
+
+  <div class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="quienes-somos.html">Quiénes Somos</a>
+    <a class="activo" href="servicios.html">Servicios</a>
+    <a href="autopartes.html">Autopartes</a>
+    <a href="login.html">Login</a>
+  </div>
+
+  <div class="contenido">
+
+    <div class="principal">
+
+      <div class="caja">
+        <h2>Servicios</h2>
+        <p>Estos son los trabajos que hacemos. Cotiza la parte que quieres reparar.</p>
+
+        <p><strong>Cotización de daños:</strong> 8 dólares por cotización.</p>
+        <p><strong>Reparación de carrocería:</strong> desde $250.</p>
+        <p><strong>Pintura y acabado:</strong> desde $180.</p>
+        <p><strong>Cambio de faros y espejos:</strong> desde $60.</p>
+        <p><strong>Alineación y balanceo:</strong> desde $90.</p>
+
+        <div class="aviso">
+          El precio por cotizar es de <strong>8 dólares (8 USD)</strong>.
+          Debes iniciar sesión para poder cotizar.
+        </div>
+      </div>
+
+      <div class="caja" id="cotizar">
+        <h2>Cotizar reparación</h2>
+        <p>Elige la parte de tu carro que quieres reparar y registra tus datos.</p>
+        <p id="mensajeSesion" style="color:#b91c1c; font-weight:bold;"></p>
+
+        <form onsubmit="return guardarCotizacion();">
+
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" placeholder="Tu nombre" required>
+          </div>
+
+          <div class="campo">
+            <label for="modelo">Modelo del carro</label>
+            <input type="text" id="modelo" placeholder="Ej. Nissan Versa" required>
+          </div>
+
+          <div class="campo">
+            <label for="anio">Año</label>
+            <input type="number" id="anio" placeholder="Ej. 2018" required>
+          </div>
+
+          <div class="campo">
+            <label for="placas">Placas</label>
+            <input type="text" id="placas" placeholder="Ej. ABC-123" required>
+          </div>
+
+          <div class="campo">
+            <label for="parte">Parte del carro a reparar</label>
+            <select id="parte" required>
+              <option value="">-- Selecciona una parte --</option>
+              <option value="Defensa delantera">Defensa delantera</option>
+              <option value="Defensa trasera">Defensa trasera</option>
+              <option value="Faro / luz">Faro / luz</option>
+              <option value="Puerta">Puerta</option>
+              <option value="Cofre">Cofre</option>
+              <option value="Cajuela">Cajuela</option>
+              <option value="Espejo lateral">Espejo lateral</option>
+              <option value="Parabrisas">Parabrisas</option>
+              <option value="Pintura general">Pintura general</option>
+              <option value="Otro daño">Otro daño</option>
+            </select>
+          </div>
+
+          <p><strong>Precio por cotización:</strong> 8 USD</p>
+
+          <button class="boton" type="submit">Cotizar (8 USD)</button>
+        </form>
+      </div>
+
+    </div>
+
+    <aside class="barra-lateral">
+      <div class="caja">
+        <h2>Horario</h2>
+        <p><strong>Lunes a Viernes:</strong><br>7:00 AM - 8:00 PM</p>
+        <p><strong>Sábados y Domingos:</strong><br>8:00 AM - 7:00 PM</p>
+        <p><strong>Teléfono:</strong><br>(000) 000-0000</p>
+      </div>
+
+      <div class="caja">
+        <h2>Dónde nos encontramos</h2>
+        <p><strong>Xaltipa II, Cuautitlán</strong></p>
+        <p>Cuautitlán Centro, Cuautitlán</p>
+        <p>Santa María Guadalupe, Cuautitlán Izcalli</p>
+        <p><em>Solo atendemos en estas zonas por ahora.</em></p>
+      </div>
+
+      <div class="caja">
+        <h2>Promoción del mes</h2>
+        <p>10% de descuento en tu primera cotización. ¡Te esperamos!</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="pie">
+    <p>© 2026 Alerta Choque</p>
+  </div>
+
+  <script>
+    var datosIniciales = {
+      clientes: [
+        { id_cliente: 1, nombre: "Juan Pérez", correo: "cliente@alertachoque.com", contrasena: "123456", telefono: "555-000-1111" },
+        { id_cliente: 2, nombre: "Administrador", correo: "admin@alertachoque.com", contrasena: "admin123", telefono: "555-000-0000" }
+      ],
+      autos: [],
+      cotizaciones: []
+    };
+
+    function cargarDatos() {
+      var guardado = localStorage.getItem("alerta_choque_json");
+      if (guardado) {
+        var datos = JSON.parse(guardado);
+        if (!datos.clientes) { datos.clientes = datosIniciales.clientes; }
+        if (!datos.autos) { datos.autos = []; }
+        if (!datos.cotizaciones) { datos.cotizaciones = []; }
+        return datos;
+      }
+      return datosIniciales;
+    }
+
+    function revisarSesion() {
+      var sesion = localStorage.getItem("sesion_usuario");
+      var mensaje = document.getElementById("mensajeSesion");
+      if (!sesion) {
+        mensaje.textContent = "Debes iniciar sesión o registrarte para poder cotizar.";
+      } else {
+        var usuario = JSON.parse(sesion);
+        mensaje.style.color = "#166534";
+        mensaje.textContent = "Sesión iniciada como: " + usuario.nombre;
+        document.getElementById("nombre").value = usuario.nombre;
+      }
+    }
+
+    function guardarCotizacion() {
+      var sesion = localStorage.getItem("sesion_usuario");
+      if (!sesion) {
+        alert("No puedes cotizar si no estás registrado. Inicia sesión o crea una cuenta.");
+        window.location.href = "login.html";
+        return false;
+      }
+
+      var usuario = JSON.parse(sesion);
+      var nombre = document.getElementById("nombre").value;
+      var modelo = document.getElementById("modelo").value;
+      var anio = document.getElementById("anio").value;
+      var placas = document.getElementById("placas").value;
+      var parte = document.getElementById("parte").value;
+
+      var datos = cargarDatos();
+
+      var nuevaCotizacion = {
+        id_cotizacion: datos.cotizaciones.length + 1,
+        nombre: nombre,
+        correo: usuario.correo,
+        modelo: modelo,
+        anio: anio,
+        placas: placas,
+        parte: parte,
+        precio: "8 USD",
+        fecha: new Date().toLocaleDateString()
+      };
+
+      datos.cotizaciones.push(nuevaCotizacion);
+      localStorage.setItem("alerta_choque_json", JSON.stringify(datos));
+
+      alert("Cotización guardada. El costo de la cotización es de 8 USD.");
+      document.getElementById("modelo").value = "";
+      document.getElementById("anio").value = "";
+      document.getElementById("placas").value = "";
+      document.getElementById("parte").value = "";
+      window.location.href = "index.html#cotizaciones";
+      return false;
+    }
+
+    revisarSesion();
+  </script>
+
+</body>
+</html>
