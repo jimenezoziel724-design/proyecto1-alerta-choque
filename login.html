@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Alerta Choque - Login</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="encabezado">
+    <h1>🚗 Alerta Choque</h1>
+    <p>Si chocas, nosotros cotizamos tu costo</p>
+  </div>
+
+  <div class="menu">
+    <a href="index.html">Inicio</a>
+    <a href="quienes-somos.html">Quiénes Somos</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="autopartes.html">Autopartes</a>
+    <a class="activo" href="login.html">Login</a>
+  </div>
+
+  <div class="contenido">
+
+    <div class="principal">
+
+      <div class="caja">
+        <h2>Iniciar sesión</h2>
+        <p>Escribe tu correo y tu contraseña para entrar.</p>
+
+        <form onsubmit="return iniciarSesion();">
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" placeholder="tucorreo@ejemplo.com" required>
+          </div>
+
+          <div class="campo">
+            <label for="contrasena">Contraseña</label>
+            <input type="password" id="contrasena" placeholder="Tu contraseña" required>
+          </div>
+
+          <button class="boton" type="submit">Entrar</button>
+
+        </form>
+
+        <p style="margin-top: 15px;">
+          ¿No tienes cuenta? <a href="registro.html">Crear una cuenta</a>
+        </p>
+      </div>
+
+    </div>
+
+    <aside class="barra-lateral">
+      <div class="caja">
+        <h2>Horario</h2>
+        <p><strong>Lunes a Viernes:</strong><br>7:00 AM - 8:00 PM</p>
+        <p><strong>Sábados y Domingos:</strong><br>8:00 AM - 7:00 PM</p>
+        <p><strong>Teléfono:</strong><br>(000) 000-0000</p>
+      </div>
+
+      <div class="caja">
+        <h2>Dónde nos encontramos</h2>
+        <p><strong>Xaltipa II, Cuautitlán</strong></p>
+        <p>Cuautitlán Centro, Cuautitlán</p>
+        <p>Santa María Guadalupe, Cuautitlán Izcalli</p>
+        <p><em>Solo atendemos en estas zonas por ahora.</em></p>
+      </div>
+
+      <div class="caja">
+        <h2>Promoción del mes</h2>
+        <p>10% de descuento en tu primera cotización. ¡Te esperamos!</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <div class="pie">
+    <p>© 2026 Alerta Choque</p>
+  </div>
+
+  <script>
+    function iniciarSesion() {
+      var correo = document.getElementById("correo").value;
+      var contrasena = document.getElementById("contrasena").value;
+
+      // Usuarios de prueba por defecto
+      var clientes = [
+        { nombre: "Juan Pérez", correo: "cliente@alertachoque.com", contrasena: "123456" },
+        { nombre: "Administrador", correo: "admin@alertachoque.com", contrasena: "admin123" }
+      ];
+
+      // También revisar usuarios guardados en el JSON (localStorage)
+      var guardado = localStorage.getItem("alerta_choque_json");
+      if (guardado) {
+        var datos = JSON.parse(guardado);
+        clientes = datos.clientes;
+      }
+
+      for (var i = 0; i < clientes.length; i++) {
+        if (clientes[i].correo === correo && clientes[i].contrasena === contrasena) {
+          localStorage.setItem("sesion_usuario", JSON.stringify(clientes[i]));
+          alert("Bienvenido, " + clientes[i].nombre + ". Inicio de sesión correcto.");
+          window.location.href = "servicios.html#cotizar";
+          return false;
+        }
+      }
+
+      alert("Correo o contraseña incorrectos. Intenta de nuevo.");
+      return false;
+    }
+  </script>
+
+</body>
+</html>
